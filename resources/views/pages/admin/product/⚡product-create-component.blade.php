@@ -62,8 +62,7 @@ class extends Component
             foreach ($category_filters as $filter) {
                 $filter_groups[$filter->filter_group_id][] = $filter;
             }
-
-           
+          
            
         }
 
@@ -89,28 +88,30 @@ class extends Component
             }
         }
 
-        try {
+       
 
+        try {
 
             DB::beginTransaction();
             $product = Product::query()->create($validated);
 
             if(!empty($validated['selectedFilters'])){
-                $filter_groups = Filter::query()->whereIn('id', $validated['selectedFilters'])->get();
+                $filter_groups = Filter::query()
+                ->whereIn('id', $validated['selectedFilters'])->get();
                 $data = [];
+
+              
                 foreach ($filter_groups as $key => $value) {
                     $data[] = [
-                        'filter_id' => $value->filter->id,
-                        'product_id' =>$product->id,
-                        'filter_group_id' ->$value->filter_group_id
+                        'filter_id' => $value->id,
+                        'product_id' => $product->id,
+                        'filter_group_id'=> $value->filter_group_id
                     ];
                 }
 
+            
                 DB::table('filter_products')->insert($data);
-
-
-                }
-
+            }
 
             DB::commit();
             session()->flash('success', 'Product created successfully!');
@@ -123,8 +124,6 @@ class extends Component
             $this->js("toastr.error('Error! Product is not saving')");
         }
 
-            
-       
       
     }
 
@@ -219,7 +218,7 @@ class extends Component
                                 </div>
                                 @endforeach
                                
-                            </div>
+                        </div>
 
                         <div class="mb-3">
                             <label for="excerpt" class="form-label">Excerpt</label>

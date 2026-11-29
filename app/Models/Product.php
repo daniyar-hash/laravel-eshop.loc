@@ -15,6 +15,8 @@ class Product extends Model
     protected $fillable = ['title', 'category_id', 'excerpt', 'content', 'price', 
     'old_price', 'is_hit', 'is_new' ,'image', 'gallery'];
 
+    
+
     public function category():BelongsTo
     {
         return $this->belongsTo(Category::class);
@@ -38,6 +40,9 @@ class Product extends Model
             set: fn($value) => $value ? json_encode($value): null 
                 
         );
+
+
+         
     }
 
     public function getImage()

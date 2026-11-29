@@ -59,7 +59,7 @@ class extends Component
                            @foreach($products as $product)
                            <tr wire:key="{{$product->id}}">
                             <td>{{$product->id}}</td>
-                            <td><img src="{{asset($product->getImage())}}" alt="Image" height="50"></td>
+                            <td><img src="{{asset($product->getImage())}}" alt="Image" height="50" width="50"></td>
                             <td>{{$product->title}}</td>
                             <td>{{$product->category->title}}</td>
                             <td>

@@ -92,6 +92,7 @@ new class extends Component
     </div>
 
     <div class="container">
+
         <div class="row">
             <div class="col-md-5 col-lg-4 mb-3">
                 <div class="bg-white h-100">
@@ -101,7 +102,7 @@ new class extends Component
                             <div class="carousel-item active">
                                 <img src="{{asset($product->getImage())}}" class="d-block w-100" alt="...">
                             </div>
-                       
+                         @if($product->gallery)
                                 @foreach($product->gallery as $item)
 
                                     <div class="carousel-item">
@@ -110,10 +111,9 @@ new class extends Component
                             
                                 @endforeach
                         
+                      
 
-                        </div>
-
-                        @if($product->gallery)
+                      
                         <button class="carousel-control-prev" type="button"
                                 data-bs-target="#carouselExampleFade" data-bs-slide="prev">
                             <span class="carousel-control-prev-icon" aria-hidden="true"></span>
@@ -126,6 +126,7 @@ new class extends Component
                         </button>
 
                         @endif
+                          </div>
                     </div>
                 </div>
             </div>
