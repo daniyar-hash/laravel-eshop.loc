@@ -8,6 +8,9 @@ use Livewire\Attributes\Validate;
 use Livewire\WithFileUploads;
 use Livewire\Attributes\Computed;
 use Illuminate\Support\Facades\DB;
+use App\Models\Product;
+use App\Models\Filter;
+
 
 
 new 
@@ -74,7 +77,55 @@ class extends Component
 
 
         $validated = $this->validate();
-                dump($validated);
+        $folders = date('Y') . '/' . date('m') . '/' . date('d');
+        
+        if($validated['image']){
+            $validated['image'] = 'uploads/' . $validated['image']->store($folders);
+        }
+
+        if(!empty($validated['gallery'])){
+            foreach($validated['gallery'] as $key => $photo) {
+                $validated['gallery'][$key] = "uploads/" . $photo->store($folders);
+            }
+        }
+
+        try {
+
+
+            DB::beginTransaction();
+            $product = Product::query()->create($validated);
+
+            if(!empty($validated['selectedFilters'])){
+                $filter_groups = Filter::query()->whereIn('id', $validated['selectedFilters'])->get();
+                $data = [];
+                foreach ($filter_groups as $key => $value) {
+                    $data[] = [
+                        'filter_id' => $value->filter->id,
+                        'product_id' =>$product->id,
+                        'filter_group_id' ->$value->filter_group_id
+                    ];
+                }
+
+                DB::table('filter_products')->insert($data);
+
+
+                }
+
+
+            DB::commit();
+            session()->flash('success', 'Product created successfully!');
+            $this->redirectRoute('admin.products.index', navigate:true);
+
+           
+        } catch (\Exception $e) {
+            DB::rollback();
+            Log::error($e->getMessage());
+            $this->js("toastr.error('Error! Product is not saving')");
+        }
+
+            
+       
+      
     }
 
 
@@ -238,9 +289,9 @@ class extends Component
                         </div>
 
 
-                         <div class="mb-3 form-check">
+                         <div class="mb-3">
                             <label for="image" class="form-label">Image</label>
-                            <input type="file" class="form-input @error('image') is-invalid @enderror"
+                            <input type="file" class="mb-1 form-control @error('image') is-invalid @enderror"
                              id="image" wire:model="image">
                              
                             <div wire:loading wire:target="image">
@@ -261,6 +312,39 @@ class extends Component
 
                         </div>
  
+                        <div class="mb-3">
+                            <label for="gallery" class="form-label">Gallery</label>
+                            <input type="file" class="mb-1 form-control @error('gallery.*') is-invalid @enderror"
+                             id="gallery" wire:model="gallery" multiple>
+                             
+                            <div wire:loading wire:target="gallery">
+                               <span class="text-success">Uploading...</span>
+                            </div>
+                            {{-- @error('gallery.*')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                            @enderror --}}
+
+                         
+
+                           @if($gallery)
+                              <div class="mt-2">
+                                <p class="text-danger">Click me for delete</p>
+
+                                @foreach ($gallery as $photo)
+                                    @if($photo->isPreviewable())
+                                    <img src="{{$photo->temporaryUrl()}}" alt="" width="100"
+                                     wire:click="removeUpload('gallery', '{{$photo->getFilename()}}')">
+                                     @else 
+                                     <span class="text-danger">Error</span>
+                                     @endif
+                                @endforeach
+
+                              </div>
+                             
+                           @endif
+                        </div>
                         <div class="mb-3">
                             <button type="submit" class="btn btn-warning" x-on:click="window.scrollTo({ top: 0, behavior: 'smooth' })">
                                 Save
