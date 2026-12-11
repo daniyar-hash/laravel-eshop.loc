@@ -6,6 +6,9 @@ use Livewire\Attributes\Layout;
 use App\Models\Category;
 use App\Models\Product;
 use Livewire\WithPagination;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+
 
 
 new 
@@ -15,6 +18,40 @@ class extends Component
 {
 
      use WithPagination;
+
+    public function deleteProduct(Product $product)
+    {
+
+
+        try {
+           DB::beginTransaction();
+
+           DB::table('filter_products')
+           ->where('product_id', '=', $product->id)
+           ->delete();
+
+           if($product->image){
+
+             Storage::disk('public_uploads_delete')->delete($product->image);
+           }
+
+           if($gallery = $product->gallery){
+
+             Storage::disk('public_uploads_delete')->delete($gallery);
+
+           }
+           $product->delete();
+
+           DB::commit();
+           $this->js("toastr.success('Product removed!')");
+           return;
+
+        } catch (\Exception $e) {
+            DB::rollback();
+            Log::error($e->getMessage());
+            $this->js("toastr.error('Error! Product is not deleting')");
+        }
+    }
 
     
     public function render()
