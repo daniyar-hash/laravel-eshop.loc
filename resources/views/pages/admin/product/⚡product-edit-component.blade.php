@@ -23,8 +23,8 @@ class extends Component
     
     public string $title = '';
     public $category_id;
-    public string $excerpt;
-    public string $content = '';
+    public $excerpt;
+    public $content = '';
     public array $selectedFilters = [];
 
 

@@ -10,7 +10,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 
-
 new 
 #[Layout('layouts::admin')] 
 #[Title('Products')]
@@ -21,28 +20,25 @@ class extends Component
 
     public function deleteProduct(Product $product)
     {
-
+        $image = $product->image;
+        $gallery = $product->gallery;
 
         try {
            DB::beginTransaction();
-
            DB::table('filter_products')
            ->where('product_id', '=', $product->id)
            ->delete();
-
-           if($product->image){
-
-             Storage::disk('public_uploads_delete')->delete($product->image);
-           }
-
-           if($gallery = $product->gallery){
-
-             Storage::disk('public_uploads_delete')->delete($gallery);
-
-           }
+         
            $product->delete();
 
            DB::commit();
+           if($image){
+             Storage::disk('public_uploads_delete')->delete($image);
+           }
+           if($gallery){
+             Storage::disk('public_uploads_delete')->delete($gallery);
+           }
+
            $this->js("toastr.success('Product removed!')");
            return;
 
