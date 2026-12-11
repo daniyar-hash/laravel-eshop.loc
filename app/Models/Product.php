@@ -41,8 +41,6 @@ class Product extends Model
                 
         );
 
-
-         
     }
 
     public function getImage()

@@ -76,6 +76,8 @@ class extends Component
 
 
         $validated = $this->validate();
+
+        // dd($validated);
         $folders = date('Y') . '/' . date('m') . '/' . date('d');
         
         if($validated['image']){
@@ -233,12 +235,16 @@ class extends Component
 
                         <div class="mb-3">
                             <label for="product_content" class="form-label required">Content</label>
-                             <textarea class="form-control @error('content') is-invalid @enderror"
-                               id="product_content" wire:model="content">
-                             </textarea>
+
+                            <div wire:ignore>
+                                <textarea class="form-control @error('content') is-invalid @enderror"
+                                id="product_content" wire:model="content">
+                                </textarea>
+                            
+                            </div>
                          
                             @error('content')
-                            <div class="invalid-feedback">
+                            <div class="text-danger">
                                 {{ $message }}
                             </div>
                             @enderror
@@ -362,3 +368,21 @@ class extends Component
     </div>
 
 </div>
+
+@script
+  <script>
+
+    $(function() {
+      $('#product_content').summernote({
+       callbacks: {
+            onChange: function(contents, $editable) {
+              $wire.$set('content', contents, false)
+            }
+        },
+        height: 300
+      });
+
+
+  });
+    </script>
+@endscript

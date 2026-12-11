@@ -234,7 +234,7 @@ new class extends Component
                     <div class="tab-content" id="myTabContent">
                         <div class="tab-pane fade show active" id="description-tab-pane" role="tabpanel"
                              aria-labelledby="description-tab" tabindex="0">
-                           {{!! $product->content !!}}
+                           {!! $product->content !!}
                         </div>
                         @if($productAttributes->isNotEmpty())
                             <div class="tab-pane fade" id="features-tab-pane" role="tabpanel"

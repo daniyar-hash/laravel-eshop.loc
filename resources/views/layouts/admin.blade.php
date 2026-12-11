@@ -23,6 +23,8 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.4/jquery.min.js" defer></script>
     <link rel="stylesheet" href="{{ asset('assets/libs/toastr/toastr.min.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/summernote-bs4.min.css" rel="stylesheet">
+
     <link rel="stylesheet" href="{{asset('assets/admin/css/main.css')}}">
 
      <!-- Bootstrap core JavaScript-->
@@ -31,6 +33,8 @@
 
     <!-- Core plugin JavaScript-->
     <script src="{{asset('assets/admin/vendor/jquery-easing/jquery.easing.min.js')}}"defer></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/summernote-bs4.min.js" defer></script>
 
     <!-- Custom scripts for all pages-->
     <script src="{{asset('assets/admin/js/sb-admin-2.min.js')}}" defer></script>
