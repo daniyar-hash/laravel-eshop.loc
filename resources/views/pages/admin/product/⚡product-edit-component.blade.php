@@ -290,6 +290,7 @@ class extends Component
                         </div>
 
                         <div class="mb-3">
+                          <livewire:admin.file-manager.file-manager-component />
                             <label for="product_content" class="form-label required">Content</label>
 
                             <div wire:ignore>
