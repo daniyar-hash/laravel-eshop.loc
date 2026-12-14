@@ -17,6 +17,5 @@ class Filter extends Model
     {
         return $this->hasOne(FilterGroup::class, 'id', 'filter_group_id');
 
-
     }
 }

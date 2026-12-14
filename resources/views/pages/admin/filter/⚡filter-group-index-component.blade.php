@@ -53,10 +53,6 @@ class extends Component
 
 <div class="row">
     <div class="col-12 mb-4 position-relative">
-
-        
-
-
         <div class="card shadow mb-4">
             <div class="card-header py-3">
                 <a href="{{ route('admin.filter-groups.create')}}" class="btn btn-primary" wire:navigate>Add Filter group</a>
