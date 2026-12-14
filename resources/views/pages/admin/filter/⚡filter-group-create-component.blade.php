@@ -35,8 +35,10 @@ class extends Component
                     <span class="sr-only">Loading...</span>
                 </div>
           </div>
+        <h2>Create Filter group</h2>
 
         <div class="card shadow mb-4">
+            
             <div class="card-header py-3">
                 <a href="{{route('admin.filter-groups.index')}}"
                  class="btn btn-info  rounded">Filter groups List</a>
