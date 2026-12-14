@@ -63,7 +63,7 @@ Route::prefix('admin')
     ->name('filter-groups.index');
      Route::livewire('/filter-groups/create', 'pages::admin.filter.filter-group-create-component')
     ->name('filter-groups.create');
-     Route::livewire('/filter-groups/{filter-group}/edit', 'pages::admin.filter.filter-group-edit-component')
+     Route::livewire('/filter-groups/{filter_group}/edit', 'pages::admin.filter.filter-group-edit-component')
     ->name('filter-groups.edit');
 
     Route::livewire('/filters', 'pages::admin.filter.filter-index-component')
