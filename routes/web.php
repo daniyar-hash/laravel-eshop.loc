@@ -58,6 +58,21 @@ Route::prefix('admin')
      Route::livewire('/products/{product}/edit', 'pages::admin.product.product-edit-component')
     ->name('products.edit');
 
+
+    Route::livewire('/filter-groups', 'pages::admin.filter.filter-group-index-component')
+    ->name('filter-groups.index');
+     Route::livewire('/filter-groups/create', 'pages::admin.filter.filter-group-create-component')
+    ->name('filter-groups.create');
+     Route::livewire('/filter-groups/{filter-group}/edit', 'pages::admin.filter.filter-group-edit-component')
+    ->name('filter-groups.edit');
+
+    Route::livewire('/filters', 'pages::admin.filter.filter-index-component')
+    ->name('filters.index');
+     Route::livewire('/filters/create', 'pages::admin.filter.filter-create-component')
+    ->name('filters.create');
+     Route::livewire('/filters/{filter}/edit', 'pages::admin.filter.filter-edit-component')
+    ->name('filters.edit');
+
     
 
 });

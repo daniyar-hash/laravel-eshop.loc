@@ -82,6 +82,30 @@
                     <span>Products</span></a>
             </li>
 
+            <hr class="sidebar-divider">
+            <li class="nav-item active">
+                <a class="nav-link" href="{{route('admin.filter-groups.index')}}" wire:navigate>
+                  <i class="fa-solid fa-filter"></i>
+                    <span>Filter groups</span></a>
+            </li>
+            <li class="nav-item active">
+                <a class="nav-link" href="{{route('admin.filter-groups.create')}}" wire:navigate>
+                   <i class="fa-solid fa-filter"></i>
+                    <span>Add Filter group</span></a>
+            </li>
+            <li class="nav-item active">
+                <a class="nav-link" href="{{route('admin.filters.index')}}" wire:navigate>
+                   <i class="fa-solid fa-filter"></i>
+                    <span>Filters</span></a>
+            </li>
+            <li class="nav-item active">
+                <a class="nav-link" href="{{route('admin.filters.create')}}" wire:navigate>
+                  <i class="fa-solid fa-filter"></i>
+                    <span>Add Filter</span></a>
+            </li>
+
+            <hr class="sidebar-divider">
+
             <hr class="sidebar-divider d-none d-md-block">
             <!-- Sidebar Toggler (Sidebar) -->
             <div class="text-center d-none d-md-inline">
