@@ -35,13 +35,24 @@ class extends Component
             return;
         }
 
-        DB::table('category_filters')->where('category_id', '=', $category->id)
-        ->delete();
+        try {
+            DB::beginTransaction();
+            DB::table('category_filters')
+                ->where('category_id', '=', $category->id)
+                ->delete();
+            $category->delete();
+            DB::commit();
+            cache()->forget('categories_html');
+             $this->js("toastr.success('Category removed')");
+            // session()->flash('success', 'Category removed');
+            // $this->redirectRoute('admin.categories.index', navigate: true);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error($e->getMessage());
+            $this->js("toastr.error('Error deleting category')");
+        }
 
-        $category->delete();
-        cache()->forget('categories_data');
-        session()->flash('success', 'Category removed');
-        $this->redirectRoute('admin.categories.index', navigate:true);
+      
 
         
     }

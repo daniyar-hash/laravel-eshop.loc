@@ -77,7 +77,7 @@ class extends Component
                             <label for="filter_group_id" class="form-label required">Title</label>
                             <select wire:model="filter_group_id" id="filter_group_id"
                               class="custom-select @error('filter_group_id') is-invalid @enderror">
-                              <option value="" >Select Filter...</option>
+                              <option value="">Select Filter...</option>
                               @foreach ($filter_groups as $filter_group)
                                   <option value="{{$filter_group->id}}"
                                      wire:key="{{$filter_group->id}}">{{$filter_group->title}}</option>
