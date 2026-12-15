@@ -10,7 +10,7 @@ class FilterGroup extends Model
     
     protected $table = 'filter_groups';
 
-    protected $fillable = ['title'];
+    protected $fillable = ['title', 'filter_group_id'];
 
     public $timestamps = false;
 
