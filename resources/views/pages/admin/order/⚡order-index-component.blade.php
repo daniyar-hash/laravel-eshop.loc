@@ -21,7 +21,7 @@ class extends Component
    }
 
 
-};
+}
 ?>
 
 <div class="row">
