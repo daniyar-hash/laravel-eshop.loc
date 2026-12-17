@@ -75,8 +75,15 @@ Route::prefix('admin')
 
     Route::livewire('/orders', 'pages::admin.order.order-index-component')
     ->name('orders.index');
-   Route::livewire('/orders/{order}/edit', 'pages::admin.order.order-edit-component')
+    Route::livewire('/orders/{order}/edit', 'pages::admin.order.order-edit-component')
     ->name('orders.edit');
+
+    Route::livewire('/users', 'pages::admin.user.user-index-component')
+    ->name('users.index');
+    Route::livewire('/users/create', 'pages::admin.user.user-create-component')
+    ->name('users.create');
+    Route::livewire('/users/{user}/edit', 'pages::admin.user.user-edit-component')
+    ->name('users.edit');
     
 
 });

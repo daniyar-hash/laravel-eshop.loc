@@ -68,46 +68,60 @@
             <li class="nav-item active">
                 <a class="nav-link" href="{{route('admin.home')}}" wire:navigate>
                     <i class="fas fa-fw fa-tachometer-alt"></i>
-                    <span>Dashboard</span></a>
+                    <span>Dashboard</span>
+                </a>
             </li>
             <li class="nav-item active">
                 <a class="nav-link" href="{{route('admin.categories.index')}}" wire:navigate>
-                   <i class="fa-solid fa-bars-staggered"></i>
-                    <span>Categories</span></a>
+                    <i class="fa-solid fa-bars-staggered"></i>
+                    <span>Categories</span>
+                </a>
             </li>
 
              <li class="nav-item active">
                 <a class="nav-link" href="{{route('admin.products.index')}}" wire:navigate>
-                   <i class="fa-solid fa-rectangle-list fa-2x text-gray-300 "></i>
-                    <span>Products</span></a>
+                    <i class="fa-solid fa-rectangle-list fa-2x text-gray-300 "></i>
+                    <span>Products</span>
+                </a>
             </li>
 
             <hr class="sidebar-divider">
             <li class="nav-item active">
                 <a class="nav-link" href="{{route('admin.filter-groups.index')}}" wire:navigate>
-                  <i class="fa-solid fa-filter"></i>
-                    <span>Filter groups</span></a>
+                    <i class="fa-solid fa-filter"></i>
+                    <span>Filter groups</span>
+                </a>
             </li>
             <li class="nav-item active">
                 <a class="nav-link" href="{{route('admin.filter-groups.create')}}" wire:navigate>
-                   <i class="fa-solid fa-filter"></i>
-                    <span>Add Filter group</span></a>
+                    <i class="fa-solid fa-filter"></i>
+                    <span>Add Filter group</span>
+                </a>
             </li>
             <li class="nav-item active">
                 <a class="nav-link" href="{{route('admin.filters.index')}}" wire:navigate>
-                   <i class="fa-solid fa-filter"></i>
-                    <span>Filters</span></a>
+                    <i class="fa-solid fa-filter"></i>
+                    <span>Filters</span>
+                </a>
             </li>
             <li class="nav-item active">
                 <a class="nav-link" href="{{route('admin.filters.create')}}" wire:navigate>
-                  <i class="fa-solid fa-filter"></i>
-                    <span>Add Filter</span></a>
+                    <i class="fa-solid fa-filter"></i>
+                    <span>Add Filter</span>
+                </a>
             </li>
 
             <li class="nav-item active">
                 <a class="nav-link" href="{{route('admin.orders.index')}}" wire:navigate>
-                  <i class="fa-solid fa-cart-arrow-down"></i>
-                    <span>Orders</span></a>
+                    <i class="fa-solid fa-cart-arrow-down"></i>
+                    <span>Orders</span>
+                </a>
+            </li>
+            <li class="nav-item active">
+                <a class="nav-link" href="{{route('admin.users.index')}}" wire:navigate>
+                    <i class="fa-solid fa-users"></i>
+                    <span>Users</span>
+                </a>
             </li>
 
             <hr class="sidebar-divider">
