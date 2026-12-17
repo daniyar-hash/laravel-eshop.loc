@@ -104,6 +104,12 @@
                     <span>Add Filter</span></a>
             </li>
 
+            <li class="nav-item active">
+                <a class="nav-link" href="{{route('admin.orders.index')}}" wire:navigate>
+                  <i class="fa-solid fa-cart-arrow-down"></i>
+                    <span>Orders</span></a>
+            </li>
+
             <hr class="sidebar-divider">
 
             <hr class="sidebar-divider d-none d-md-block">

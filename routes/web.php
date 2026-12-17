@@ -73,6 +73,10 @@ Route::prefix('admin')
      Route::livewire('/filters/{filter}/edit', 'pages::admin.filter.filter-edit-component')
     ->name('filters.edit');
 
+    Route::livewire('/orders', 'pages::admin.order.order-index-component')
+    ->name('orders.index');
+   Route::livewire('/orders/{order}/edit', 'pages::admin.order.order-edit-component')
+    ->name('orders.edit');
     
 
 });
