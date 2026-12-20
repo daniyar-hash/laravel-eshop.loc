@@ -42,7 +42,6 @@ class extends Component
                     <span class="sr-only">Loading...</span>
                 </div>
           </div>
-        <h2>Edit Filter group</h2>
 
         <div class="card shadow mb-4">
             

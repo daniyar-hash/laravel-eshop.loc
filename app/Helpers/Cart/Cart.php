@@ -15,20 +15,21 @@ public static function addCart(int $productId, int $quantity = 1): bool
 
     if(self::hasProductInCart($productId)){
 
-        //    dump($quantity);
+      
             session(["cart.{$productId}.quantity" => session("cart.{$productId}.quantity") + $quantity]);
             $addedPr = true;
 
     } else{
         
             $product = Product::query()->find($productId);
+            
             // $product = Product::query()->findOrFail($productId);
 
             if($product){
                 $new_product = [
                 'title' => $product->title,
                 'slug' => $product->slug,
-                'image' => $product->image,
+                'image' => $product->getImage(),
                 'price' => $product->price,
                 'quantity' => $quantity,
                     ];

@@ -42,7 +42,7 @@ new class extends Component
 
             $order_products = [];
             $cart = Cart::getCart();
-           //dump($cart);
+        //    dump($cart);
 
             foreach ($cart as $key => $value) {
                 $order_products[] = [
@@ -64,7 +64,7 @@ new class extends Component
                 Mail::to($validated['email'])->send(new OrderClient($order->id, 
                 Cart::getTotalProducts(), $order_products, $validated['note']));
 
-                Mail::to('eshop@maneger.loc')->send(new OrderManager($order->id,  Cart::getTotalProducts()));
+                Mail::to('omorkulovdaniyar999@gmail.com')->send(new OrderManager($order->id,  Cart::getTotalProducts()));
             }catch(\Exception $e){
                 Log::error($e->getMessage());
             }

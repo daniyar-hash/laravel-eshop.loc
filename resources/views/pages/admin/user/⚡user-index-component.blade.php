@@ -12,6 +12,34 @@ class extends Component
 {
     use WithPagination;
 
+    public function deleteUser(User $user)
+    {
+        // $orderId = $user->orders()->pluck('id');
+        // DB::table('order_products')->whereIn('order_id', $orderId)->delete();
+        // $user->orders()->delete();
+        // $user->delete();
+       
+        // $user->orders()->delete();
+        // $user->delete();
+        try {
+             DB::beginTransaction();
+             $user->orders()->update(['user_id' => null]);
+             $user->delete();
+
+             DB::commit();
+             $this->js("toastr.success('User deleting succefully!')");
+             return;
+        } catch (\Exception $e) {
+            DB::rollback();
+            Log::error($e->getMessage());
+            $this->js("toastr.error('Error! User is not deleting')");
+        }
+                
+
+      
+
+    }
+
 
     public function render()
     {
@@ -30,11 +58,13 @@ class extends Component
                 <span class="sr-only">Loading...</span>
             </div>
         </div>
+
         <div class="card shadow mb-4">
             <div class="card-header py-3">
                 <a href="{{ route('admin.users.create')}}"
                  class="btn btn-primary" wire:navigate>Add User</a>
             </div>
+
             <div class="card-body">
                  <div class="table-responsive">
                     <table class="table table-bordered">

@@ -49,7 +49,6 @@ class extends Component
           </div>
         <div class="card shadow mb-4">
             <div class="card-header py-3">
-                <h2>Orders List</h2>
             </div>
             <div class="card-body">
                  <div class="table-responsive">

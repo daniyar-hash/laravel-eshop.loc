@@ -65,60 +65,66 @@
             <!-- Divider -->
             <hr class="sidebar-divider my-0">
             <!-- Nav Item - Dashboard -->
-            <li class="nav-item active">
-                <a class="nav-link" href="{{route('admin.home')}}" wire:navigate>
+            <li class="nav-item">
+                <a class="nav-link" href="{{route('admin.home')}}" wire:navigate wire:current.exact="active">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
                     <span>Dashboard</span>
                 </a>
             </li>
-            <li class="nav-item active">
-                <a class="nav-link" href="{{route('admin.categories.index')}}" wire:navigate>
+            <li class="nav-item">
+                <a class="nav-link" href="{{route('admin.categories.index')}}" wire:navigate wire:current="active">
                     <i class="fa-solid fa-bars-staggered"></i>
                     <span>Categories</span>
                 </a>
             </li>
 
-             <li class="nav-item active">
-                <a class="nav-link" href="{{route('admin.products.index')}}" wire:navigate>
-                    <i class="fa-solid fa-rectangle-list fa-2x text-gray-300 "></i>
+             <li class="nav-item">
+                <a class="nav-link" href="{{route('admin.products.index')}}" wire:navigate wire:current="active">
+                    <i class="fa-solid fa-rectangle-list fa-2x "></i>
                     <span>Products</span>
                 </a>
             </li>
 
             <hr class="sidebar-divider">
-            <li class="nav-item active">
-                <a class="nav-link" href="{{route('admin.filter-groups.index')}}" wire:navigate>
+             <div class="sidebar-heading">
+                  Filters
+              </div>
+            <li class="nav-item">
+
+                <a class="nav-link" href="{{route('admin.filter-groups.index')}}" wire:navigate wire:current.exact="active">
                     <i class="fa-solid fa-filter"></i>
                     <span>Filter groups</span>
                 </a>
             </li>
-            <li class="nav-item active">
-                <a class="nav-link" href="{{route('admin.filter-groups.create')}}" wire:navigate>
+            <li class="nav-item">
+                <a class="nav-link" href="{{route('admin.filter-groups.create')}}" wire:navigate wire:current.exact="active">
                     <i class="fa-solid fa-filter"></i>
                     <span>Add Filter group</span>
                 </a>
             </li>
-            <li class="nav-item active">
-                <a class="nav-link" href="{{route('admin.filters.index')}}" wire:navigate>
+            <li class="nav-item">
+                <a class="nav-link" href="{{route('admin.filters.index')}}" wire:navigate wire:current.exact="active">
                     <i class="fa-solid fa-filter"></i>
                     <span>Filters</span>
                 </a>
             </li>
-            <li class="nav-item active">
-                <a class="nav-link" href="{{route('admin.filters.create')}}" wire:navigate>
+            <li class="nav-item">
+                <a class="nav-link" href="{{route('admin.filters.create')}}" wire:navigate wire:current.exact="active">
                     <i class="fa-solid fa-filter"></i>
                     <span>Add Filter</span>
                 </a>
             </li>
 
-            <li class="nav-item active">
-                <a class="nav-link" href="{{route('admin.orders.index')}}" wire:navigate>
+            <hr class="sidebar-divider">
+
+            <li class="nav-item">
+                <a class="nav-link" href="{{route('admin.orders.index')}}" wire:navigate wire:current="active">
                     <i class="fa-solid fa-cart-arrow-down"></i>
                     <span>Orders</span>
                 </a>
             </li>
-            <li class="nav-item active">
-                <a class="nav-link" href="{{route('admin.users.index')}}" wire:navigate>
+            <li class="nav-item">
+                <a class="nav-link" href="{{route('admin.users.index')}}" wire:navigate wire:current="active">
                     <i class="fa-solid fa-users"></i>
                     <span>Users</span>
                 </a>
@@ -146,7 +152,6 @@
 
             <!-- Main Content -->
             <div id="content">
-
                 <!-- Topbar -->
                 <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
 
@@ -189,6 +194,9 @@
 
                 </nav>
                 <!-- End of Topbar -->
+
+                    <h1 class="h3 mb-3 text-gray-800 ml-2">{{ $title ?? 'Admin page' }}</h1>
+
                 @if(session('success'))
                 <div class="alert alert-success alert-dismissible fade show" role="alert">
                  {{ session('success')}}
@@ -252,7 +260,7 @@
                 <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
                 <div class="modal-footer">
                     <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
-                    <a class="btn btn-primary" href="login.html">Logout</a>
+                    <a class="btn btn-primary" href="{{route('logout')}}">Logout</a>
                 </div>
             </div>
         </div>
