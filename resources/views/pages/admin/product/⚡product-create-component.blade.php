@@ -10,6 +10,9 @@ use Livewire\Attributes\Computed;
 use Illuminate\Support\Facades\DB;
 use App\Models\Product;
 use App\Models\Filter;
+use Intervention\Image\Laravel\Facades\Image;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 
 
@@ -80,13 +83,38 @@ class extends Component
         // dd($validated);
         $folders = date('Y') . '/' . date('m') . '/' . date('d');
         
-        if($validated['image']){
-            $validated['image'] = 'uploads/' . $validated['image']->store($folders);
+        if ($validated['image']) {
+
+            $image = Image::read($validated['image']->getRealPath());
+
+            // Помещаем изображение в квадрат 800x800
+            $image->contain(800, 800, background: '#ffffff');
+
+            $filename = Str::random(40) . '.webp';
+
+            Storage::disk('public_uploads')->put(
+                "$folders/$filename",
+                (string) $image->toWebp(85)
+            );
+
+            $validated['image'] = "uploads/$folders/$filename";
         }
+
+        // dd($validated['gallery']);
 
         if(!empty($validated['gallery'])){
             foreach($validated['gallery'] as $key => $photo) {
-                $validated['gallery'][$key] = "uploads/" . $photo->store($folders);
+
+                $image = Image::read($validated['gallery'][$key]->getRealPath());
+                $image->contain(800, 800, background: '#ffffff');
+                $filename = Str::random(40) . '.webp';
+                Storage::disk('public_uploads')->put(
+                        "$folders/$filename",
+                        (string) $image->toWebp(85)
+                    );
+
+                // $validated['gallery'][$key] = "uploads/" . $photo->store($folders);
+                $validated['gallery'][$key] = "uploads/$folders/$filename";
             }
         }
 

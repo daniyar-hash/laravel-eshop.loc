@@ -7,6 +7,7 @@ use App\Helpers\Traits\CartTrait;
 
 
 
+
 new class extends Component
 {
 
@@ -234,13 +235,17 @@ new class extends Component
                     <div class="tab-content" id="myTabContent">
                         <div class="tab-pane fade show active" id="description-tab-pane" role="tabpanel"
                              aria-labelledby="description-tab" tabindex="0">
+                             
                            {!! $product->content !!}
                         </div>
                         @if($productAttributes->isNotEmpty())
                             <div class="tab-pane fade" id="features-tab-pane" role="tabpanel"
                                 aria-labelledby="features-tab" tabindex="0">
                                 <table class="table">
+                                    
                                     <tbody>
+                                        
+
                                         @foreach($productAttributes as $attribute)
                                             <tr>
                                                 <th scope="row">{{$attribute->filter_group_title}}</th>
